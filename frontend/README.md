@@ -1,7 +1,7 @@
 # Outlet Management Admin Panel
 
 React + TypeScript + Vite + Tailwind CSS + shadcn/ui + Lucide + React Router + Vite PWA, backed by Firebase
-Authentication, Cloud Firestore and Firebase Storage.
+Authentication and Cloud Firestore (shop photos are stored in Firestore as base64; Firebase Storage is not used).
 
 ## Run locally
 
@@ -28,7 +28,7 @@ Sign in with a Firebase email/password account that has an active `admins/{uid}`
 
 1. In the [Firebase console](https://console.firebase.google.com/) open project `distributor-admin-panel`.
 2. **Authentication → Sign-in method** → enable **Email/Password**. Public sign-up is not offered in the app.
-3. Create **Cloud Firestore** (production mode) and **Storage**.
+3. Create **Cloud Firestore** (production mode). Firebase Storage is not needed.
 4. **Authentication → Users → Add user** for each administrator and copy the user's **UID**.
 5. **Firestore → Data → Start collection `admins`** → document ID = that UID:
    ```json
@@ -40,10 +40,9 @@ Sign in with a Firebase email/password account that has an active `admins/{uid}`
    ```bash
    npm i -g firebase-tools     # or: yarn global add firebase-tools
    firebase login
-   firebase deploy --only firestore:rules,firestore:indexes,storage
+   firebase deploy --only firestore:rules,firestore:indexes
    ```
-   Alternatively paste `firestore.rules` into **Firestore → Rules** and `storage.rules` into **Storage → Rules**
-   and click **Publish**.
+   Alternatively paste `firestore.rules` into **Firestore → Rules** and click **Publish**.
 7. Set `isActive: false` on an admin document to revoke access (takes effect on the next sign-in or reload).
 
 ### Environment variables
@@ -53,7 +52,7 @@ Sign in with a Firebase email/password account that has an active `admins/{uid}`
 | `VITE_FIREBASE_API_KEY` | web API key from Project settings → Your apps |
 | `VITE_FIREBASE_AUTH_DOMAIN` | `distributor-admin-panel.firebaseapp.com` |
 | `VITE_FIREBASE_PROJECT_ID` | `distributor-admin-panel` |
-| `VITE_FIREBASE_STORAGE_BUCKET` | `distributor-admin-panel.firebasestorage.app` |
+| `VITE_FIREBASE_STORAGE_BUCKET` | `distributor-admin-panel.firebasestorage.app` (part of the web config; Storage itself is unused) |
 | `VITE_FIREBASE_MESSAGING_SENDER_ID` | `536925434712` |
 | `VITE_FIREBASE_APP_ID` | `1:536925434712:web:4d8c8d897c7b681bc06b2d` |
 
@@ -68,20 +67,25 @@ account JSON or private keys (all are git-ignored). The app refuses to start if 
 | `shops/{outletCode}` | `outletCode`, `masterData`, `shopDetails`, `location`, `verification`, `createdAt`, `updatedAt`, `lastStaffUpdateAt` |
 | `importHistory/{importId}` | `fileName`, `totalRecords`, `newRecords`, `updatedRecords`, `skippedRecords`, `failedRecords`, `importedBy {uid,email}`, `importedAt`, `importStatus` |
 | `auditLogs/{logId}` | `action`, `outletCode`, `outletName`, `performedBy {uid,email}`, `timestamp`, `details` (append-only) |
+| `shopPhotos/{outletCode}` | `outletCode`, `base64`, `mimeType`, `width`, `height`, `sizeBytes`, `uploadedBy {uid,email}`, `updatedAt` |
 
 `shops` groups: `masterData` (outletName, customerHierarchy, channelName, subChannelName, salesmanName, routeName) is
 filled by Excel imports; `shopDetails` (owner, phone, shopType, photo URL/path, submittedAt/By) and `location` are
-reserved for the future staff app; `verification` (isVerified, verifiedBy, verifiedAt) is admin-only.
+reserved for the future staff app (owner, phone, shopType, shopPhotoPath, shopPhotoUpdatedAt, submittedAt/By); `location` (isVerified, verifiedBy, verifiedAt) is admin-only.
 TypeScript interfaces live in `src/types/firestore.ts`.
 
-Storage: one photo per outlet at `shops/{outletCode}/shop_photo` (image only, < 5 MB). Its URL and path are stored in
-`shopDetails.shopPhotoUrl` / `shopDetails.shopPhotoPath`. Uploading is not implemented yet.
+Shop photos: one photo per outlet, resized/compressed in the browser to JPEG (max 1280 px, ≤ 700 000 base64
+characters ≈ 525 KB) by `utils/imageEncoding.ts`, then saved as base64 in `shopPhotos/{outletCode}`. The shop
+document only stores `shopDetails.shopPhotoPath` (`"shopPhotos/{outletCode}"`) and `shopPhotoUpdatedAt`, so the
+shop list stays small and fast. Photos are kept in a separate document because a Firestore document is limited to
+1 MiB. Display with `shopPhotoService.getPhotoDataUrl(outletCode)`.
 
 ### Security rules summary
 
 - Unauthenticated access is denied everywhere; unknown paths are denied.
 - Only users with an `admins/{uid}` document where `role == "admin"` and `isActive == true` can read/write shops,
   import history, audit logs and shop photos.
+- `shopPhotos` writes require an existing shop, an image MIME type, base64 ≤ 750 000 characters and server time.
 - `admins` cannot be written from any client; users can read only their own record.
 - `shops` writes are schema-checked; `createdAt` is immutable and timestamps must be server time.
 - `auditLogs` are append-only, and `performedBy` must be the caller.
@@ -96,7 +100,7 @@ Storage: one photo per outlet at `shops/{outletCode}/shop_photo` (image only, < 
 | `services/shopService.ts` | list/get shops, `upsertMasterData`, Firestore → UI mapping |
 | `services/importHistoryService.ts` | list/create import history |
 | `services/auditLogService.ts` | append and list audit logs |
-| `services/storageService.ts` | shop photo paths and download URLs |
+| `services/shopPhotoService.ts` | save / read / delete the base64 shop photo |
 
 Dashboard, directory, verification and import history screens still use the sample data in `src/services/mock/`
 until Excel import is implemented.
@@ -148,4 +152,4 @@ be switched to Firebase without touching the UI.
 
 ## Not included yet
 
-Excel parsing, verification logic, photo uploads, Google Maps and the staff application.
+Excel parsing, verification logic, photo upload screens, Google Maps and the staff application.

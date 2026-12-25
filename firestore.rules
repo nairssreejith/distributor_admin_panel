@@ -98,6 +98,24 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // One base64 photo per outlet (no Firebase Storage). Kept under Firestore's 1 MiB document limit.
+    match /shopPhotos/{outletCode} {
+      allow read, delete: if isActiveAdmin();
+      allow create, update: if isActiveAdmin()
+        && exists(/databases/$(database)/documents/shops/$(outletCode))
+        && request.resource.data.keys().hasOnly(['outletCode', 'base64', 'mimeType', 'width', 'height', 'sizeBytes', 'uploadedBy', 'updatedAt'])
+        && request.resource.data.outletCode == outletCode
+        && request.resource.data.base64 is string
+        && request.resource.data.base64.size() > 0
+        && request.resource.data.base64.size() <= 750000
+        && request.resource.data.mimeType in ['image/jpeg', 'image/png', 'image/webp']
+        && request.resource.data.width is int
+        && request.resource.data.height is int
+        && request.resource.data.sizeBytes is int
+        && isCaller(request.resource.data.uploadedBy)
+        && request.resource.data.updatedAt == request.time;
+    }
+
     // Everything else is denied by default.
   }
 }

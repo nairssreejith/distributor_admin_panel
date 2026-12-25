@@ -1,7 +1,6 @@
 import { initializeApp, type FirebaseOptions } from 'firebase/app';
 import { browserLocalPersistence, initializeAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
-import { getStorage } from 'firebase/storage';
 
 const ENV_KEYS = {
   apiKey: 'VITE_FIREBASE_API_KEY',
@@ -27,5 +26,4 @@ export const firebaseApp = initializeApp(readFirebaseConfig());
 // Keeps the admin signed in across browser restarts until they log out.
 export const auth = initializeAuth(firebaseApp, { persistence: browserLocalPersistence });
 export const db = getFirestore(firebaseApp);
-export const storage = getStorage(firebaseApp);
 export const firebaseProjectId = firebaseApp.options.projectId ?? '';

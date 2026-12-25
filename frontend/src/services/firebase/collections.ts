@@ -3,4 +3,5 @@ export const COLLECTIONS = {
   shops: 'shops',
   importHistory: 'importHistory',
   auditLogs: 'auditLogs',
+  shopPhotos: 'shopPhotos',
 } as const;

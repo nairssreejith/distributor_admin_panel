@@ -30,8 +30,9 @@ export interface ShopDetails {
   ownerName: string | null;
   ownerPhoneNumber: string | null;
   shopType: string | null;
-  shopPhotoUrl: string | null;
+  // Firestore path of the photo document (shopPhotos/{outletCode}), or null.
   shopPhotoPath: string | null;
+  shopPhotoUpdatedAt: Timestamp | null;
   submittedAt: Timestamp | null;
   submittedBy: string | null;
 }
@@ -61,6 +62,18 @@ export interface ShopDocument {
 }
 
 export type ImportHistoryStatus = 'processing' | 'completed' | 'partial' | 'failed';
+
+// shopPhotos/{outletCode} — one base64-encoded photo per outlet.
+export interface ShopPhotoDocument {
+  outletCode: string;
+  base64: string;
+  mimeType: 'image/jpeg' | 'image/png' | 'image/webp';
+  width: number;
+  height: number;
+  sizeBytes: number;
+  uploadedBy: ActorRef;
+  updatedAt: Timestamp | null;
+}
 
 // importHistory/{importId}
 export interface ImportHistoryDocument {
