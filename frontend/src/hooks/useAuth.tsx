@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { User } from 'firebase/auth';
 import type { AdminDocument } from '@/types/firestore';
 import { authService } from '@/services/authService';
@@ -22,9 +22,11 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [state, setState] = useState<AuthState>({ status: 'loading', user: null, admin: null });
   const [accessError, setAccessError] = useState<string | null>(null);
+  const latestCheck = useRef(0);
 
   useEffect(() => {
     return authService.onAuthChange(async (user) => {
+      const check = ++latestCheck.current;
       if (!user) {
         setState({ status: 'unauthenticated', user: null, admin: null });
         return;
@@ -32,9 +34,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setState((prev) => ({ ...prev, status: 'loading' }));
       try {
         const session = await authService.resolveAdminSession(user);
+        if (check !== latestCheck.current) return;
         setAccessError(null);
         setState({ status: 'authenticated', user: session.user, admin: session.admin });
       } catch (error) {
+        if (check !== latestCheck.current) return;
         setAccessError((error as Error).message);
         setState({ status: 'unauthenticated', user: null, admin: null });
       }

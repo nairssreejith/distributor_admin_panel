@@ -66,6 +66,7 @@ export default function LoginPage() {
       await authService.login(email, password);
     } catch (error) {
       setSubmitError((error as Error).message);
+    } finally {
       setLoading(false);
     }
   };
