@@ -2,9 +2,10 @@
 import type { ImportRecord } from '@/types';
 
 const DAY = 24 * 60 * 60 * 1000;
+const BASE_TIME = Date.parse('2026-12-25T10:00:00+04:00');
 
 export const buildMockImports = (): ImportRecord[] => {
-  const now = Date.now();
+  const now = BASE_TIME;
   return [
     { id: 'imp-6', fileName: 'outlet_master_dec_week4.xlsx', importedAt: new Date(now - 0.2 * DAY).toISOString(), importedBy: 'Admin User', totalRecords: 412, inserted: 18, updated: 386, skipped: 6, failed: 2, status: 'partial' },
     { id: 'imp-5', fileName: 'sharjah_routes_update.xlsx', importedAt: new Date(now - 2.4 * DAY).toISOString(), importedBy: 'Admin User', totalRecords: 96, inserted: 4, updated: 92, skipped: 0, failed: 0, status: 'completed' },

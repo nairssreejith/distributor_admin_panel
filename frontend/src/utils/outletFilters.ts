@@ -11,7 +11,7 @@ export const DEFAULT_FILTERS: OutletFilters = {
 
 export const filterOutlets = (outlets: Outlet[], filters: OutletFilters): Outlet[] => {
   const term = filters.search.trim().toLowerCase();
-  const digits = term.replace(/\D/g, '');
+  const digits = term.replace(/\D/g, '').replace(/^(00971|971|0)/, '');
   return outlets.filter((outlet) => {
     if (filters.status !== 'all' && outlet.status !== filters.status) return false;
     if (filters.channel !== 'all' && outlet.channelName !== filters.channel) return false;

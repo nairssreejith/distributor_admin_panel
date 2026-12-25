@@ -67,7 +67,7 @@ const buildPhone = (index: number): string => {
 };
 
 export const buildMockOutlets = (): Outlet[] => {
-  const now = Date.now();
+  const now = Date.parse('2026-12-25T10:00:00+04:00');
   return SEEDS.map(([outletName, routeIndex, channelIndex, subIndex], index) => {
     const route = ROUTES[routeIndex];
     const channel = CHANNELS[channelIndex];

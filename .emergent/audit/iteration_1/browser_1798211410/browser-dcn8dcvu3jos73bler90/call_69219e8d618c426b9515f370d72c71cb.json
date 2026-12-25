@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcn8dcvu3jos73bler90",
+ "submitted_at": "2026-12-25T15:09:11Z",
+ "findings": [
+  {
+   "title": "Missing shop photographs render as a blank cell instead of a placeholder",
+   "severity": "MEDIUM",
+   "screen": "/admin/shops",
+   "steps": "1. Sign in. 2. Open Shop directory. 3. Search for Baniyas Square Cafeteria. 4. Inspect the Photo column.",
+   "observed": "The photo cell is blank; no placeholder is rendered for the outlet without a photo.",
+   "expected": "Missing photos should display a visible placeholder in the Shop Photograph/Photo column, as required by Flow B.",
+   "evidence": "After searching for “Baniyas Square Cafeteria”, the only row shows `OC-10269 ... Yousef Al Marri`, then `Not submitted`, with no photo thumbnail, photo button, alt text, or placeholder in the Photo column. The UI state contains no `View photo...` control for this row."
+  }
+ ],
+ "coverage": "Tested Shop directory search and row rendering for a seeded Not submitted outlet with no photograph."
+}

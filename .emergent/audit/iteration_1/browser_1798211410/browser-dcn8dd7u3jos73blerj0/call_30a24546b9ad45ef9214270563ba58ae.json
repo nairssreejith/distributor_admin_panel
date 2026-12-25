@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcn8dd7u3jos73blerj0",
+ "submitted_at": "2026-12-25T15:08:25Z",
+ "findings": [
+  {
+   "title": "Import history summary totals do not update or clarify scope after filename search",
+   "severity": "MEDIUM",
+   "screen": "Admin / Import history desktop",
+   "steps": "1. Open Import history. 2. Type `sharjah` in Search by file name. 3. Compare the single visible row with the summary cards.",
+   "observed": "Search filters the table to one record but leaves the unfiltered aggregate summary values displayed with no qualification.",
+   "expected": "When filtering/searching history, summary counts/totals should match the rows currently shown, or clearly be labeled as all-history totals.",
+   "evidence": "After typing “sharjah”, only one table row is rendered (sharjah_routes_update.xlsx, total 96, failed 0), while summary cards still show “Files imported 6”, “Records processed 1,396”, and “Failed records 68”."
+  }
+ ],
+ "coverage": "Import history desktop search tested after seeded history; import file selection and placeholder import tested. Remaining mobile and drag/drop checks not yet reached."
+}

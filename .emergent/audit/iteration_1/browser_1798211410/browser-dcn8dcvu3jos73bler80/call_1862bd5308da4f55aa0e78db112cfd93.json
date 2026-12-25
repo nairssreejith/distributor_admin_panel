@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcn8dcvu3jos73bler80",
+ "submitted_at": "2026-12-25T15:08:30Z",
+ "findings": [
+  {
+   "title": "Save changes does not show the requested placeholder toast",
+   "severity": "MEDIUM",
+   "screen": "/admin/settings",
+   "steps": "1. Open /admin/settings. 2. Change Agency name from ABC to ABC QA Agency. 3. Click Save changes. 4. Inspect visible page and notifications region.",
+   "observed": "Changed value was retained, but no placeholder toast was displayed after saving.",
+   "expected": "Settings Save changes should show the requested placeholder toast and keep the changed value in the form.",
+   "evidence": "After clicking [2711] button \"Save changes\", ui.text() contained no success/toast message and ui.state() showed only the settings form; screenshot showed no toast/notification. The changed value remained \"ABC QA Agency\" and Save changes became disabled."
+  }
+ ],
+ "coverage": "Settings save flow tested after changing Agency name; form retained changed value."
+}

@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcn8dd7u3jos73blerf0",
+ "submitted_at": "2026-12-25T15:07:45Z",
+ "findings": [
+  {
+   "title": "Supplied mock account cannot complete sign-in",
+   "severity": "HIGH",
+   "screen": "/login at 390x844",
+   "steps": "Open /login at 390x844; enter flow-c@abc.ae and secret123; click Sign in; observe the page after the action completes.",
+   "observed": "Sign-in stayed indefinitely in a disabled \"Signing in…\" state; no dashboard/navigation appeared.",
+   "expected": "The supplied mock credentials should sign in and navigate to the admin dashboard so the Verification queue can be reviewed.",
+   "evidence": "After entering the supplied credentials and clicking Sign in, browser result remained at /login with button [15] button \"Signing in…\" disabled and URL still https://distro-outlets--6ib73dad.preview.emergentagent.com/login."
+  }
+ ],
+ "coverage": "Initial sign-in attempt at 390x844; could not reach admin flow because authentication did not complete."
+}

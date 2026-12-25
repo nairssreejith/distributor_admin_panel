@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcn8dd7u3jos73blerf0",
+ "submitted_at": "2026-12-25T15:10:02Z",
+ "findings": [
+  {
+   "title": "Excel import destination is not selectable from mobile navigation drawer",
+   "severity": "MEDIUM",
+   "screen": "Mobile navigation drawer on /admin/verification",
+   "steps": "At mobile width, open the hamburger navigation drawer; click Excel import; observe the failed click and unchanged drawer.",
+   "observed": "The Excel import destination could not be activated because its target was outside the viewport, blocking that drawer route.",
+   "expected": "Every listed admin destination should be selectable from the mobile drawer and close/navigate after selection.",
+   "evidence": "With the navigation drawer open at mobile width, [7773] link \"Excel import\" was visible in the drawer state, but ui.click failed with `Target outside viewport`; the drawer stayed open and no navigation occurred."
+  }
+ ],
+ "coverage": "Navigation drawer opened and listed Dashboard, Shop directory, Verification, Excel import, Import history and Settings. Settings was reachable, but Excel import could not be selected in the tested mobile drawer state."
+}

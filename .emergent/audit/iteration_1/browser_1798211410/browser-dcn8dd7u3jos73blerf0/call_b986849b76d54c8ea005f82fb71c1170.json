@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcn8dd7u3jos73blerf0",
+ "submitted_at": "2026-12-25T15:09:21Z",
+ "findings": [
+  {
+   "title": "Bottom navigation obscures Shop directory card action controls",
+   "severity": "MEDIUM",
+   "screen": "/admin/shops at 768x844 (also observed during 390px directory view)",
+   "steps": "Open Shop directory at 768x844; wait for cards to load; observe the first two cards and the fixed bottom navigation at the bottom of the viewport.",
+   "observed": "The bottom navigation overlaps/clips card actions in the viewport; users cannot fully see or directly use the card buttons without additional scrolling, and the screen violates the no-obscured-controls requirement.",
+   "expected": "Mobile/tablet directory cards and their View/Verify controls should remain fully accessible without the bottom navigation obscuring content.",
+   "evidence": "At 768x844, the directory renders two cards, but the fixed bottom navigation begins over the lower part of the card action row: the card buttons at the bottom are visibly cut off/covered behind the white Home/Shops/Verify/Import/Settings bar. The screenshot from /admin/shops shows only the upper edge of the action buttons above the nav."
+  }
+ ],
+ "coverage": "Shop directory tested at 390 and 768 widths; cards, fields, filters, search and details were reached. Tablet screenshot shows fixed bottom navigation over the card action row."
+}

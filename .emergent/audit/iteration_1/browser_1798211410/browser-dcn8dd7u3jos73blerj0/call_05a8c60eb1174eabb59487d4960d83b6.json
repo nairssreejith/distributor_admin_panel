@@ -1,0 +1,16 @@
+{
+ "agent_key": "browser-dcn8dd7u3jos73blerj0",
+ "submitted_at": "2026-12-25T15:09:00Z",
+ "findings": [
+  {
+   "title": "Seeded import history timestamps change after page reload",
+   "severity": "HIGH",
+   "screen": "Admin / Import history desktop and mobile after reload",
+   "steps": "1. Open Import history and note seeded row timestamps. 2. Clear any search. 3. Set viewport to 390px and reload. 4. Compare the same seeded rows’ timestamps.",
+   "observed": "The displayed import times change on page reload, making historical dates inaccurate and non-persistent.",
+   "expected": "Import history dates/times for prior imports should remain stable across reloads.",
+   "evidence": "Initial desktop history showed outlet_master_dec_week4.xlsx at “25/12/2026, 14:19” and sharjah_routes_update.xlsx at “23/12/2026, 09:31”. After clearing search and reloading the same history page, those same seeded rows showed “14:20” and “09:32” respectively (all six rows shifted one minute)."
+  }
+ ],
+ "coverage": "History reload tested at mobile width after desktop view. Seeded history cards and all required fields were visible; mobile New import and account menu/logout also tested."
+}

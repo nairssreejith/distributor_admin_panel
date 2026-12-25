@@ -45,7 +45,7 @@ export default defineConfig({
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api/],
       },
-      devOptions: { enabled: true, navigateFallback: 'index.html', type: 'module' },
+      devOptions: { enabled: false },
     }),
   ],
   resolve: {
