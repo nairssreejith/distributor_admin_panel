@@ -62,9 +62,11 @@
     "zod": "4.6.6"
   },
   "scripts": {
-    "start": "craco start",
-    "build": "craco build",
-    "test": "craco test"
+    "start": "vite",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc"
   },
   "browserslist": {
     "production": [
@@ -85,6 +87,10 @@
     "@emergentbase/visual-edits": "https://assets.emergent.sh/npm/emergentbase-visual-edits-1.0.18.tgz",
     "@eslint/js": "9.23.0",
     "@types/lodash": "4.17.24",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^4",
     "autoprefixer": "10.4.20",
     "dotenv": "16.4.5",
     "eslint": "9.23.0",
@@ -95,7 +101,10 @@
     "globals": "15.15.0",
     "postcss": "8.5.28",
     "react-scripts": "5.0.1",
-    "tailwindcss": "3.4.17"
+    "tailwindcss": "3.4.17",
+    "typescript": "~5.7",
+    "vite": "^6",
+    "vite-plugin-pwa": "^1"
   },
   "resolutions": {
     "react-router": "7.18.4",
@@ -106,7 +115,6 @@
     "diff": "4.0.4",
     "follow-redirects": "1.16.2",
     "path-to-regexp": "0.1.13",
-    "rollup": "2.80.0",
     "underscore": "1.13.8",
     "@babel/plugin-transform-modules-systemjs": "7.29.4",
     "@eslint/plugin-kit": "0.3.4",

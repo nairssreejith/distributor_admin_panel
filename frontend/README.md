@@ -1,70 +1,62 @@
-# Getting Started with Create React App
+# Outlet Management Admin Panel (Phase 1)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React + TypeScript + Vite + Tailwind CSS + shadcn/ui + Lucide + React Router + Vite PWA.
 
-## Available Scripts
+## Run locally
 
-In the project directory, you can run:
+Requirements: Node.js 18+ and Yarn 1.x.
 
-### `npm start`
+```bash
+cd frontend
+yarn install
+yarn dev          # http://localhost:3000
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Other scripts:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+yarn build        # type-check (tsc) + production build into ./build
+yarn preview      # serve the production build on port 3000 (PWA/service worker active)
+yarn typecheck    # TypeScript only
+```
 
-### `npm test`
+Sign in with any valid email and a password of 6+ characters (placeholder, no real authentication yet).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Rebranding
 
-### `npm run build`
+Edit `agencyName` in `src/utils/appConfig.ts`. It updates the page title, sidebar, login page and the PWA manifest
+(app name, short name). To change the home-screen icon, replace the PNGs in `public/icons/`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Install as an app
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- iPhone: open in Safari → Share → Add to Home Screen.
+- Android: open in Chrome → menu → Install app.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Structure
 
-### `npm run eject`
+```
+src/
+  assets/            static assets imported by code
+  components/
+    ui/              shadcn/ui primitives
+    layout/          sidebar, header, mobile navigation
+    dashboard/       summary cards, overview, recent lists
+    shops/           directory table, mobile cards, filters, details sheet
+    imports/         dropzone, file info, instructions, preview, history table
+    verification/    counts, queue list, verify button and dialog
+    common/          shared UI (page header, states, pagination, badges)
+  pages/             one file per route
+  routes/            route table and protected route
+  hooks/             useAsync, useOutletTable, useShopActions
+  services/          data access (mock data now, Firebase later)
+  types/             shared TypeScript types
+  utils/             config, formatting, filtering, validation
+  styles/            global CSS and theme tokens
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+All mock data lives in `src/services/mock/`. Pages only call the service functions in `src/services/`, so they can
+be switched to Firebase without touching the UI.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Not included yet
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Firebase, real authentication, Excel parsing, verification logic, Google Maps and the staff application.

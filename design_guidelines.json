@@ -1,0 +1,113 @@
+{
+  "name": "ABC Distribution Agency - Outlet Operations & Verification Portal",
+  "description": "Enterprise FMCG and retail distribution agency outlet management admin panel in UAE; operations leads, field supervisors and auditors on desktop and mobile PWA.",
+  "build_now": "Build the enterprise admin workspace with collapsible sidebar, KPI metrics, high-density shop directory with search/filters/drawer details, Excel import wizard with preview, fast verification queue with single-click approval, and audit logs.",
+  "tokens": {
+    "colors": {
+      "primary": "#1E3A8A",
+      "on-primary": "#ffffff",
+      "primary-container": "#EFF6FF",
+      "on-primary-container": "#172554",
+      "background": "#F8FAFC",
+      "surface": "#ffffff",
+      "surface-container": "#F1F5F9",
+      "on-surface": "#0F172A",
+      "on-surface-variant": "#475569",
+      "outline": "#64748B",
+      "outline-variant": "#E2E8F0",
+      "error": "#B91C1C",
+      "on-error": "#ffffff",
+      "error-container": "#FEF2F2",
+      "on-error-container": "#991B1B",
+      "success-container": "#F0FDF4",
+      "on-success-container": "#166534",
+      "warning-container": "#FFFBEB",
+      "on-warning-container": "#92400E",
+      "info-container": "#F0F9FF",
+      "on-info-container": "#075985",
+      "chart-1": "#1E3A8A",
+      "chart-2": "#0284C7",
+      "chart-3": "#0D9488",
+      "chart-4": "#F59E0B"
+    },
+    "typography": {
+      "headline-lg": {"fontFamily": "Plus Jakarta Sans", "fontSize": "22px", "fontWeight": 600, "lineHeight": 1.3},
+      "headline-md": {"fontFamily": "Plus Jakarta Sans", "fontSize": "18px", "fontWeight": 600, "lineHeight": 1.35},
+      "body-md": {"fontFamily": "Plus Jakarta Sans", "fontSize": "14px", "fontWeight": 400, "lineHeight": 1.5},
+      "label-lg": {"fontFamily": "Plus Jakarta Sans", "fontSize": "14px", "fontWeight": 500, "lineHeight": 1.4},
+      "label-md": {"fontFamily": "Plus Jakarta Sans", "fontSize": "12px", "fontWeight": 500, "lineHeight": 1.4},
+      "number-lg": {"fontFamily": "Plus Jakarta Sans", "fontSize": "26px", "fontWeight": 600, "lineHeight": 1.2, "fontFeature": "tnum"}
+    },
+    "rounded": {"sm": "4px", "md": "8px", "lg": "12px", "full": "9999px"},
+    "spacing": {"base": "4px", "sm": "8px", "md": "16px", "lg": "24px", "xl": "32px", "control": "36px", "row": "44px", "content-max": "1360px"},
+    "components": {
+      "button-primary": {"backgroundColor": "{colors.primary}", "textColor": "{colors.on-primary}", "rounded": "{rounded.md}", "height": "{spacing.control}"},
+      "button-secondary": {"backgroundColor": "{colors.surface}", "textColor": "{colors.on-surface}", "rounded": "{rounded.md}", "height": "{spacing.control}"},
+      "input": {"backgroundColor": "{colors.surface}", "textColor": "{colors.on-surface}", "rounded": "{rounded.md}", "height": "{spacing.control}"},
+      "nav-item-active": {"backgroundColor": "{colors.primary-container}", "textColor": "{colors.on-primary-container}", "rounded": "{rounded.md}"},
+      "table-header": {"backgroundColor": "{colors.surface-container}", "textColor": "{colors.on-surface-variant}", "height": "40px"},
+      "table-row": {"backgroundColor": "{colors.surface}", "textColor": "{colors.on-surface}", "height": "{spacing.row}"},
+      "badge-status": {"backgroundColor": "{colors.success-container}", "textColor": "{colors.on-success-container}", "rounded": "{rounded.full}"}
+    }
+  },
+  "guidelines": {
+    "overview": [
+      "Category: logistics and retail distribution; sub-category: FMCG outlet master data and field audit verification admin panel.",
+      "Users and usage: agency operations managers, field route auditors, and sales coordinators in UAE accessing via desktop and mobile tablet/phone PWA to track thousands of grocers, supermarkets, and kiosks.",
+      "What suits it: high-density structured tables with sticky headers, quick status filtering, touch-friendly mobile outlet cards, single-action batch/inline verification, and rapid Excel data ingestion.",
+      "Concept: Trade Route Ledger - crisp ledger lines, route pill badges, stamp verification marks, and verified geotag indicators. Brand moment: secure login panel with UAE distribution badge and ABC Agency identity.",
+      "User choices: clean white/light theme, navy blue (#1E3A8A) professional accents, modern typography (Plus Jakarta Sans), subtle slate/grey backgrounds (#F8FAFC), rounded cards, clean tables, consistent spacing, minimal animations, mobile PWA responsive.",
+      "This design is deliberate: its fonts, colours, flat surfaces, spacing and calm motion take precedence over generic visual defaults."
+    ],
+    "colors": [
+      "Deep Navy Blue (#1E3A8A) with crisp slate neutrals (#0F172A to #F8FAFC) derived from enterprise distribution manifests and maritime commercial trade.",
+      "The primary marks the main action, the selected item, links and focus; everything else stays neutral.",
+      "Statuses: Verified mapped to success (emerald), Pending Verification mapped to warning (amber), Not Submitted mapped to neutral (slate), Rejected/Failed mapped to error (red). Each shows its word in a pill of its container colour with on-container text."
+    ],
+    "typography": [
+      "Plus Jakarta Sans from Google Fonts at 400, 500 and 600 for all work screens: geometric readability, crisp tabular numbers for outlet codes and counts, professional modern corporate tone.",
+      "Labels 12px in on-surface-variant, the smallest size used. Amounts, counts, times and prices in tabular figures, upright and right-aligned in tables; IDs and codes left-aligned. Sentence case."
+    ],
+    "layout": [
+      "Navigation: collapsible desktop sidebar (240px expanded, 68px collapsed) with logo, routes in order: Dashboard, Shops Directory, Import Excel, Verification Queue, Import History, Agency Settings; top header with route breadcrumbs, agency badge ('ABC Distribution - Dubai HQ'), and user profile; mobile drawer and bottom navigation.",
+      "Content up to 1360px with 24px gutters; each page header has its title on the left and its main button on the right; 4px spacing grid, 44px table rows, 16px card padding.",
+      "Breakpoints: desktop from 1024px; tablet 768 to 1023px; phone below 768px with responsive card stacks showing outlet code, photo thumbnail, route, owner phone with quick call action, and one-tap verify."
+    ],
+    "elevation_and_depth": [
+      "Flat: cards and tables have a 1px outline-variant border (#E2E8F0); one soft shadow only for menus, popovers and dialogs."
+    ],
+    "shapes": [
+      "8px corners on buttons, inputs and cards; 12px on dialogs and slide-over drawers; fully round for pills and avatars."
+    ],
+    "components": [
+      "States: hover tints the surface, focus shows a 2px primary ring, disabled is dimmed, and a working button shows a spinner.",
+      "Names (people, clients, products, records) show in full and wrap to two lines; IDs, codes, dates, phone numbers and amounts stay on one line in a column wide enough for them.",
+      "Tables: numbers and their header share one right edge; the header row spans the table and stays visible while scrolling; 1px row dividers; most urgent first.",
+      "Status pills fit their word on one line rather than a fixed width.",
+      "Inputs have a visible label above; search fields leave room for their icon; errors sit under the field and keep what was typed.",
+      "Filter bars hold search and up to two controls in one row; other filters sit in a Filters panel with removable chips.",
+      "Key numbers: one bordered row, label above the value, no icon circles or sparklines.",
+      "Charts: bars from zero, one series in the primary, up to six labels, none overlapping.",
+      "Icons from one line-icon set (Lucide React); on work screens, images only from the user, otherwise initials. Motion: 150ms colour and opacity changes on hover and focus; nothing moves on its own.",
+      "Signature: 1) Outlet Route Badge with route code and salesman; 2) Shop Photo Inspection Thumbnail with zoom modal; 3) Single-action 'Verify Outlet' verification stamp with timestamp and auditor tag."
+    ],
+    "dos_and_donts": [
+      "Do: one primary button per screen; empty states that say what belongs there, with a first action and the concept's small motif; Reset filters when nothing matches; 0 for zero, a dash for unknown; a screen-reader label on icon-only buttons.",
+      "Don't: cream or beige pages, gradients, glass or blur, small uppercase labels above headings, 01/02/03 section numbers, monospace labels, coloured card-edge stripes, cards inside cards, italic or serif numbers, emoji icons."
+    ]
+  },
+  "screens": [
+    "In build order; screen 1 is what the main user sees after signing in.",
+    "1. `/admin/dashboard` Overview: operations manager; answers \"how many outlets are registered, verified, or pending audit today?\"; KPI cards (Total Outlets, Verified, Pending, Not Submitted), verification progress bar, recent updates feed, recent Excel import status; main action 'Import New Outlets'.",
+    "2. `/admin/shops` Shop Directory: field supervisor & data admin; answers \"what are our outlets across routes and sales channels?\"; search bar, multi-filter (Channel, Route, Status, Salesman), responsive data table (Outlet Code, Name, Hierarchy, Channel, Sub-Channel, Salesman, Route, Owner, Phone, Photo thumbnail, Status, Action), slide-over detail drawer, mobile cards; main action 'Filter Outlets'.",
+    "3. `/admin/verification` Verification Queue: field auditor; answers \"which shops need verification right now?\"; counts bar, fast search & route filter, grid/table view with shop facade photos, single-click whole-shop verification action, rejection with reason; main action 'Verify All Filtered'.",
+    "4. `/admin/import` Excel Import: data operations coordinator; answers \"how do I bulk upload or refresh outlet lists from field templates?\"; drag-and-drop file dropzone (.xlsx, .xls), column mapping instructions, file size/row checker, interactive tabular data preview with row-level validation tags; main action 'Commit Import'.",
+    "5. `/admin/import-history` Import Audit Trail: systems auditor; answers \"what files were uploaded, when, and what were the row results?\"; chronological table (File Name, Uploaded Date, Total Rows, Inserted, Updated, Skipped, Failed, Uploaded By, Action to download report); main action 'Export Audit Log'.",
+    "6. `/admin/settings` Agency & System Settings: administrator; answers \"what is our agency profile and app configuration?\"; agency details (ABC Distribution LLC, Dubai, UAE, Trade License #), admin profile, security settings, PWA sync status; main action 'Save Changes'.",
+    "7. `/login` Agency Portal Authentication: agency staff; answers \"how do I securely access ABC Distribution's outlet system?\"; brand wordmark, email & password with toggle visibility, remember session, validation feedback; main action 'Sign In'."
+  ],
+  "first_run": [
+    "Demo data: 12 believable UAE outlets (e.g. 'Al Madina Supermarket - Al Rigga', 'Golden Oasis Grocery - Deira', 'Bait Al Khair Mini Mart - Al Barsha', 'Seven Star Cafeteria - Karama') across channels (Traditional Trade, Modern Trade, HoReCa), routes (DXB-R01 Deira Central, SHJ-R04 Al Nahda, AUH-R02 Mussafah), salesmen (Tariq Mansoor, Rajesh Nair, Bilal Ahmed), realistic +971 phone numbers, verified/pending states, and 4 import audit logs.",
+    "The sign-in page shows the brand moment and the form, without sample credentials."
+  ]
+}
