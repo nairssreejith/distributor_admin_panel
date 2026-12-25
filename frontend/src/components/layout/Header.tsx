@@ -1,5 +1,6 @@
 import { LogOut, Menu, Settings } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -9,7 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { authService } from '@/services/authService';
+import { useAuth } from '@/hooks/useAuth';
 import { APP_CONFIG } from '@/utils/appConfig';
 import { getInitials } from '@/utils/format';
 import { findNavItem } from './navItems';
@@ -22,11 +23,17 @@ export const Header = ({ onOpenMobileNav }: HeaderProps) => {
   const location = useLocation();
   const navigate = useNavigate();
   const current = findNavItem(location.pathname);
-  const email = authService.getSessionEmail();
+  const { user, admin, logout } = useAuth();
+  const email = user?.email ?? admin?.email ?? '';
+  const displayName = admin?.displayName || 'Administrator';
 
-  const handleLogout = () => {
-    authService.logout();
-    navigate('/login', { replace: true });
+  const handleLogout = async () => {
+    try {
+      await logout();
+      navigate('/login', { replace: true });
+    } catch {
+      toast.error('Unable to log out. Please try again.');
+    }
   };
 
   return (
@@ -52,12 +59,12 @@ export const Header = ({ onOpenMobileNav }: HeaderProps) => {
               aria-label="Open account menu"
               data-testid="header-user-menu-button"
             >
-              {getInitials(email || 'Admin User')}
+              {getInitials(admin?.displayName || email || 'Admin')}
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
             <DropdownMenuLabel className="font-normal">
-              <p className="text-sm font-semibold">Admin User</p>
+              <p className="text-sm font-semibold" data-testid="header-user-name">{displayName}</p>
               <p className="truncate text-xs text-muted-foreground" data-testid="header-user-email">{email}</p>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />

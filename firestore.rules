@@ -1,0 +1,103 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function adminPath() {
+      return /databases/$(database)/documents/admins/$(request.auth.uid);
+    }
+
+    // Active, provisioned administrators only.
+    function isActiveAdmin() {
+      return isSignedIn()
+        && exists(adminPath())
+        && get(adminPath()).data.isActive == true
+        && get(adminPath()).data.role == 'admin';
+    }
+
+    function isCaller(actor) {
+      return actor is map && actor.uid == request.auth.uid;
+    }
+
+    function isNullableString(value) {
+      return value == null || value is string;
+    }
+
+    function validMasterData(m) {
+      return m is map
+        && m.keys().hasOnly(['outletName', 'customerHierarchy', 'channelName', 'subChannelName', 'salesmanName', 'routeName'])
+        && m.outletName is string && m.outletName.size() > 0
+        && isNullableString(m.get('customerHierarchy', null))
+        && isNullableString(m.get('channelName', null))
+        && isNullableString(m.get('subChannelName', null))
+        && isNullableString(m.get('salesmanName', null))
+        && isNullableString(m.get('routeName', null));
+    }
+
+    function validShop(data, outletCode) {
+      return data.keys().hasOnly(['outletCode', 'masterData', 'shopDetails', 'location', 'verification', 'createdAt', 'updatedAt', 'lastStaffUpdateAt'])
+        && data.outletCode == outletCode
+        && validMasterData(data.masterData)
+        && data.shopDetails is map
+        && data.location is map
+        && data.verification is map
+        && data.verification.isVerified is bool;
+    }
+
+    // Admin records are provisioned only from the Firebase console / Admin SDK.
+    // No client can create or change them, so nobody can grant themselves access.
+    match /admins/{uid} {
+      allow get: if isSignedIn() && (request.auth.uid == uid || isActiveAdmin());
+      allow list: if isActiveAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // masterData and verification can only be written by active admins.
+    // Staff permissions (shopDetails / location only) will be added in a later phase.
+    match /shops/{outletCode} {
+      allow read: if isActiveAdmin();
+      allow create: if isActiveAdmin()
+        && validShop(request.resource.data, outletCode)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isActiveAdmin()
+        && validShop(request.resource.data, outletCode)
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isActiveAdmin();
+    }
+
+    match /importHistory/{importId} {
+      allow read: if isActiveAdmin();
+      allow create: if isActiveAdmin()
+        && request.resource.data.keys().hasOnly(['fileName', 'totalRecords', 'newRecords', 'updatedRecords', 'skippedRecords', 'failedRecords', 'importedBy', 'importedAt', 'importStatus'])
+        && request.resource.data.fileName is string
+        && isCaller(request.resource.data.importedBy)
+        && request.resource.data.importedAt == request.time
+        && request.resource.data.importStatus in ['processing', 'completed', 'partial', 'failed'];
+      allow update: if isActiveAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['totalRecords', 'newRecords', 'updatedRecords', 'skippedRecords', 'failedRecords', 'importStatus'])
+        && request.resource.data.importStatus in ['processing', 'completed', 'partial', 'failed'];
+      allow delete: if false;
+    }
+
+    // Append-only: entries can never be edited or removed from the client.
+    match /auditLogs/{logId} {
+      allow read: if isActiveAdmin();
+      allow create: if isActiveAdmin()
+        && request.resource.data.keys().hasOnly(['action', 'outletCode', 'outletName', 'performedBy', 'timestamp', 'details'])
+        && request.resource.data.action is string
+        && request.resource.data.outletCode is string
+        && isCaller(request.resource.data.performedBy)
+        && request.resource.data.timestamp == request.time
+        && request.resource.data.details is map;
+      allow update, delete: if false;
+    }
+
+    // Everything else is denied by default.
+  }
+}

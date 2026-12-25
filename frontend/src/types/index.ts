@@ -64,10 +64,12 @@ export interface AgencyInfo {
 }
 
 export interface AdminProfile {
+  uid: string;
   fullName: string;
   email: string;
   phone: string;
   role: string;
+  isActive: boolean;
 }
 
 export type SortDirection = 'asc' | 'desc';

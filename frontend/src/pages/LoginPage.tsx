@@ -1,11 +1,13 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { AlertCircle, Eye, EyeOff, Loader2, MapPin, ShieldCheck, Store } from 'lucide-react';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { BrandMark } from '@/components/common/BrandMark';
 import { authService } from '@/services/authService';
+import { useAuth } from '@/hooks/useAuth';
+import { SessionLoader } from '@/routes/ProtectedRoute';
 import { APP_CONFIG } from '@/utils/appConfig';
 import { validateLogin, type LoginErrors } from '@/utils/validation';
 
@@ -37,8 +39,8 @@ const BrandPanel = () => (
 );
 
 export default function LoginPage() {
-  const navigate = useNavigate();
   const location = useLocation();
+  const { status, accessError, clearAccessError } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -47,20 +49,23 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const redirectTo = useMemo(() => (location.state as { from?: string } | null)?.from ?? '/admin/dashboard', [location.state]);
 
-  if (authService.isAuthenticated()) return <Navigate to="/admin/dashboard" replace />;
+  if (status === 'authenticated') return <Navigate to={redirectTo} replace />;
+  if (status === 'loading' && !loading) return <SessionLoader />;
+  const visibleError = submitError ?? accessError;
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     const nextErrors = validateLogin(email, password);
     setErrors(nextErrors);
     setSubmitError(null);
+    clearAccessError();
     if (Object.keys(nextErrors).length > 0) return;
     setLoading(true);
     try {
+      // Redirect happens once the auth listener confirms the admin session.
       await authService.login(email, password);
-      navigate(redirectTo, { replace: true });
-    } catch {
-      setSubmitError('Unable to sign in right now. Please try again.');
+    } catch (error) {
+      setSubmitError((error as Error).message);
       setLoading(false);
     }
   };
@@ -77,9 +82,9 @@ export default function LoginPage() {
           <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
           <p className="mt-1 text-sm text-muted-foreground">Access the {APP_CONFIG.agencyName} outlet admin panel.</p>
 
-          {submitError && (
+          {visibleError && (
             <div role="alert" className="mt-6 flex items-start gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-800" data-testid="login-error-alert">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> {submitError}
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> {visibleError}
             </div>
           )}
 
@@ -131,7 +136,7 @@ export default function LoginPage() {
               {loading ? 'Signing in…' : 'Sign in'}
             </Button>
           </form>
-          <p className="mt-8 text-xs text-muted-foreground">Authorised agency staff only.</p>
+          <p className="mt-8 text-xs text-muted-foreground">Authorised administrators only. Accounts are provisioned by your agency.</p>
         </div>
       </div>
     </div>

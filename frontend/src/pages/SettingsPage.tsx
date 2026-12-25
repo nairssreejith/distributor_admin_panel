@@ -12,6 +12,7 @@ import { ErrorState } from '@/components/common/ErrorState';
 import { useAsync } from '@/hooks/useAsync';
 import { settingsService } from '@/services/settingsService';
 import { APP_CONFIG } from '@/utils/appConfig';
+import { firebaseProjectId } from '@/services/firebase/config';
 
 interface FieldProps {
   id: string;
@@ -51,7 +52,7 @@ const isStandalone = (): boolean =>
 
 const SettingsForm = ({ initialAgency, initialProfile }: { initialAgency: AgencyInfo; initialProfile: AdminProfile }) => {
   const [agency, setAgency] = useState(initialAgency);
-  const [profile, setProfile] = useState(initialProfile);
+  const profile = initialProfile;
   const [saving, setSaving] = useState(false);
   const [standalone, setStandalone] = useState(false);
 
@@ -60,13 +61,13 @@ const SettingsForm = ({ initialAgency, initialProfile }: { initialAgency: Agency
   }, []);
 
   const setAgencyField = (key: keyof AgencyInfo) => (value: string) => setAgency((a) => ({ ...a, [key]: value }));
-  const setProfileField = (key: keyof AdminProfile) => (value: string) => setProfile((p) => ({ ...p, [key]: value }));
+  const noop = () => undefined;
 
   const handleSave = async () => {
     setSaving(true);
     await settingsService.save();
     setSaving(false);
-    toast.info('Settings placeholder', { description: 'Changes will be saved once the database is connected.' });
+    toast.info('Agency settings placeholder', { description: 'Saving agency details will be enabled in a later phase.' });
   };
 
   return (
@@ -85,12 +86,15 @@ const SettingsForm = ({ initialAgency, initialProfile }: { initialAgency: Agency
         </div>
       </SectionCard>
 
-      <SectionCard title="Admin profile" description="Your account details" testId="settings-profile-section">
+      <SectionCard title="Admin profile" description="From your Firebase admin record. Changes are made by a trusted administrator in the Firebase console." testId="settings-profile-section">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field id="full-name" label="Full name" value={profile.fullName} onChange={setProfileField('fullName')} />
-          <Field id="admin-email" label="Email" type="email" value={profile.email} onChange={setProfileField('email')} readOnly />
-          <Field id="admin-phone" label="Mobile number" type="tel" value={profile.phone} onChange={setProfileField('phone')} placeholder="+971 50 123 4567" />
-          <Field id="role" label="Role" value={profile.role} onChange={setProfileField('role')} readOnly />
+          <Field id="full-name" label="Full name" value={profile.fullName} onChange={noop} placeholder="Not set (displayName)" readOnly />
+          <Field id="admin-email" label="Email" type="email" value={profile.email} onChange={noop} readOnly />
+          <Field id="admin-phone" label="Mobile number" type="tel" value={profile.phone} onChange={noop} placeholder="Not set (phone)" readOnly />
+          <Field id="role" label="Role" value={`${profile.role}${profile.isActive ? ' · Active' : ' · Inactive'}`} onChange={noop} readOnly />
+          <div className="sm:col-span-2">
+            <Field id="admin-uid" label="User ID" value={profile.uid} onChange={noop} readOnly />
+          </div>
         </div>
       </SectionCard>
 
@@ -100,7 +104,8 @@ const SettingsForm = ({ initialAgency, initialProfile }: { initialAgency: Agency
           <InfoRow label="Version"><span className="tabular">{APP_CONFIG.version}</span></InfoRow>
           <InfoRow label="Region">{APP_CONFIG.country}</InfoRow>
           <InfoRow label="Date format">DD/MM/YYYY · Gulf Standard Time</InfoRow>
-          <InfoRow label="Data source">Sample data (database not connected)</InfoRow>
+          <InfoRow label="Firebase project"><span data-testid="settings-firebase-project">{firebaseProjectId}</span></InfoRow>
+          <InfoRow label="Outlet data">Sample data until Excel import is enabled</InfoRow>
           <InfoRow label="Running as">
             <span data-testid="settings-display-mode">{standalone ? 'Installed app' : 'Browser'}</span>
           </InfoRow>
